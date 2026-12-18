@@ -129,6 +129,21 @@ describe('PlaygroundRenderer', () => {
     expect(screen.getByText('7')).toBeTruthy();
   });
 
+  it('shows object and array values as JSON in text props and node slots', () => {
+    loadRoot(
+      [
+        node('a', 'Button', { text: { $expr: 'state' } }),
+        node('b', 'Card', { children: '{{ state }}' }),
+        node('c', 'Card', { children: { $expr: 'state.xs' } }),
+        node('d', 'Button', { text: '{{ state.xs }}' }),
+      ],
+      { xs: [1, 2] }
+    );
+    render(<PlaygroundRenderer />);
+    expect(screen.getAllByText('{"xs":[1,2]}')).toHaveLength(2);
+    expect(screen.getAllByText('[1,2]')).toHaveLength(2);
+  });
+
   it('repeats the node itself with index', () => {
     loadRoot([node('b', 'Button', { text: '{{index}}' }, [], '{{state.xs}}')], {
       xs: ['a', 'b'],

@@ -94,6 +94,14 @@ type NodeViewProps = ItemScope &
     node: PlaygroundNode;
   };
 
+const stringifyValue = (value: unknown) => {
+  try {
+    return JSON.stringify(value);
+  } catch {
+    return String(value);
+  }
+};
+
 const NodeInstance = function PlaygroundNodeInstance({
   node,
   item,
@@ -124,14 +132,19 @@ const NodeInstance = function PlaygroundNodeInstance({
       const result = evalTemplate(value, scope);
       props[name] = 'value' in result ? result.value : value;
     } else props[name] = value;
-    // Wrap after templates/expressions resolve: a node slot can't take a bare string or number.
-    const resolved = props[name];
-    if (
-      meta?.props.find((p) => p.name === name)?.node &&
-      (typeof resolved === 'number' ||
-        (typeof resolved === 'string' && resolved))
-    )
-      props[name] = createElement(Text, null, String(resolved));
+    // Text props and node slots can't render objects; show them as JSON. Slots also need Text.
+    const propMeta = meta?.props.find((p) => p.name === name);
+    if (propMeta?.control === 'text') {
+      if (typeof props[name] === 'object' && props[name] !== null)
+        props[name] = stringifyValue(props[name]);
+      const resolved = props[name];
+      if (
+        propMeta.node &&
+        (typeof resolved === 'number' ||
+          (typeof resolved === 'string' && resolved))
+      )
+        props[name] = createElement(Text, null, String(resolved));
+    }
   }
 
   // A close callback also hides the component, else a Modal would trap the canvas.
