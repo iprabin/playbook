@@ -11,6 +11,7 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import { Guide } from './preview/Guide';
 import { ComponentsTab } from './preview/ComponentsTab';
 import { PlaygroundScreen } from './playground/ui';
 import {
@@ -32,10 +33,11 @@ export type PlaybookProps = {
   onClose?: () => void;
 };
 
-type Tab = 'components' | 'playground';
+type Tab = 'components' | 'playground' | 'guide';
 const TABS = [
   { value: 'components', label: 'Components' },
   { value: 'playground', label: 'Playground' },
+  { value: 'guide', label: 'Guide' },
 ] as const;
 
 /** Keeps the previous object while its entries are unchanged, so inline `{{ Button }}` props stay stable. */
@@ -113,7 +115,7 @@ const Shell = ({ onClose }: { onClose?: () => void }) => {
               />
             </View>
           </View>
-          <ComponentsTab />
+          {tab === 'guide' ? <Guide /> : <ComponentsTab />}
         </>
       )}
     </View>
