@@ -109,8 +109,12 @@ const Sheet = ({
   const sheetStyle = useAnimatedStyle(() => {
     const kb = keyboard.height.get();
     const height = Math.min(tallest, parentHeight - insets.top - kb);
+    // The snap offset fades out as the keyboard rises: the sheet fills the space above it,
+    // else its bottom (and whatever scrolls there) is pushed under the keyboard.
+    const lift =
+      Math.max(0, y.get() - (tallest - height)) * (1 - Math.min(1, kb / 120));
     return {
-      transform: [{ translateY: Math.max(0, y.get() - (tallest - height)) }],
+      transform: [{ translateY: lift }],
       paddingBottom: Math.max(0, insets.bottom - kb),
     };
   });

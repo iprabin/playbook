@@ -4,6 +4,7 @@ import * as tree from './tree';
 import type {
   Action,
   Json,
+  Mode,
   PlaygroundDoc,
   PlaygroundNode,
   PropValue,
@@ -19,6 +20,10 @@ type Snapshot = {
   toasts: Toast[];
   /** Bumped by every load/reset so screens can re-run their onLoad actions. */
   loadRev: number;
+  /** Edit selects nodes; Play runs callbacks. */
+  mode: Mode;
+  /** Active guided lesson (see src/guide), or null. */
+  lessonId: string | null;
 };
 
 const emptyDoc = (): PlaygroundDoc => {
@@ -36,6 +41,8 @@ let snapshot: Snapshot = {
   panelOpen: false,
   toasts: [],
   loadRev: 0,
+  mode: 'edit',
+  lessonId: null,
 };
 const listeners = new Set<() => void>();
 
@@ -96,29 +103,34 @@ export const useStateValue = (key: string) =>
 export const usePanelOpen = () => usePlayground((s) => s.panelOpen);
 export const useToasts = () => usePlayground((s) => s.toasts);
 export const useLoadRev = () => usePlayground((s) => s.loadRev);
+export const useMode = () => usePlayground((s) => s.mode);
+export const useLessonId = () => usePlayground((s) => s.lessonId);
+
+/** Everything a load/reset puts back to its starting value. */
+const fresh = (doc: PlaygroundDoc): Partial<Snapshot> => ({
+  doc,
+  selectedId: null,
+  panelOpen: false,
+  toasts: [],
+  mode: 'edit',
+  loadRev: snapshot.loadRev + 1,
+});
 
 let toastSeq = 0;
 
 export const playground = {
   getSnapshot: () => snapshot,
   getState: () => snapshot.doc.state,
-  /** Replace the whole document (e.g. import); selection and toasts reset. */
-  load: (doc: PlaygroundDoc) =>
-    commit({
-      doc,
-      selectedId: null,
-      panelOpen: false,
-      toasts: [],
-      loadRev: snapshot.loadRev + 1,
-    }),
-  reset: () =>
-    commit({
-      doc: emptyDoc(),
-      selectedId: null,
-      panelOpen: false,
-      toasts: [],
-      loadRev: snapshot.loadRev + 1,
-    }),
+  /** Replace the whole document (e.g. import); selection, toasts, mode and lesson reset. */
+  load: (doc: PlaygroundDoc, lessonId: string | null = null) =>
+    commit({ ...fresh(doc), lessonId }),
+  reset: () => commit({ ...fresh(emptyDoc()), lessonId: null }),
+  /** Play hides the panel and selection: taps run callbacks instead of selecting. */
+  setMode: (mode: Mode) =>
+    commit(
+      mode === 'play' ? { mode, panelOpen: false, selectedId: null } : { mode }
+    ),
+  endLesson: () => commit({ lessonId: null }),
 
   /** Selecting a node opens its sheet, so it collapses the side panel. */
   select: (selectedId: string | null) =>

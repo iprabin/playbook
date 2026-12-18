@@ -1,6 +1,8 @@
 export type Json =
   string | number | boolean | null | Json[] | { [key: string]: Json };
 
+export type Mode = 'edit' | 'play';
+
 /** A string that may contain `{{ expression }}` templates. */
 export type Expr = string;
 

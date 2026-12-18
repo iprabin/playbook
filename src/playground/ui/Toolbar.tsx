@@ -1,9 +1,9 @@
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { Glass, IconButton, SegmentedControl, radius } from '../../ui';
 import { playground, useActiveScreen } from '../store';
+import type { Mode } from '../types';
 import { ToolPill } from './ToolPill';
 
-export type Mode = 'edit' | 'play';
 export type Tool = 'screens' | 'state' | 'screen';
 const MODES = [
   { value: 'edit', label: 'Edit' },

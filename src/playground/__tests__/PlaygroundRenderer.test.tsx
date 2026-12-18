@@ -114,6 +114,21 @@ describe('PlaygroundRenderer', () => {
     });
   };
 
+  it('wraps node-slot text in Text after templates and expressions resolve', () => {
+    loadRoot(
+      [
+        node('a', 'Card', { children: '{{ state.count }}' }),
+        node('b', 'Card', { children: { $expr: 'state.count + 1' } }),
+        node('c', 'Card', { children: '{{item}}' }, [], '{{state.xs}}'),
+      ],
+      { count: 3, xs: [7] }
+    );
+    render(<PlaygroundRenderer />);
+    expect(screen.getByText('3')).toBeTruthy();
+    expect(screen.getByText('4')).toBeTruthy();
+    expect(screen.getByText('7')).toBeTruthy();
+  });
+
   it('repeats the node itself with index', () => {
     loadRoot([node('b', 'Button', { text: '{{index}}' }, [], '{{state.xs}}')], {
       xs: ['a', 'b'],

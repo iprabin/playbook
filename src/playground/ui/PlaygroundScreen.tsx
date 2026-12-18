@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
 import { StyleSheet, View as RNView } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
-import { playground, usePanelOpen } from '../store';
+import { LessonBanner } from '../../guide/LessonBanner';
+import { playground, useMode, usePanelOpen } from '../store';
 import { Canvas } from './Canvas';
 import type { DragPayload } from './DragContext';
 import { DragProvider } from './DragProvider';
@@ -9,13 +10,13 @@ import { PropsSheet } from './PropsSheet';
 import { SidePanel } from './SidePanel';
 import { ToastLayer } from './ToastLayer';
 import { ToolSheet } from './ToolSheet';
-import { Toolbar, type Mode, type Tool } from './Toolbar';
+import { Toolbar, type Tool } from './Toolbar';
 
 const EDGE_WIDTH = 20;
 
 /** Full-screen canvas under one toolbar row; palette and layers slide in from the left, props in a bottom sheet. */
 export const PlaygroundScreen = ({ onExit }: { onExit?: () => void }) => {
-  const [mode, setMode] = useState<Mode>('edit');
+  const mode = useMode();
   const panelOpen = usePanelOpen();
   const [tool, setTool] = useState<Tool | null>(null);
   const editing = mode === 'edit';
@@ -27,13 +28,6 @@ export const PlaygroundScreen = ({ onExit }: { onExit?: () => void }) => {
       payload.kind === 'new' && playground.setPanelOpen(false),
     []
   );
-  const changeMode = (next: Mode) => {
-    setMode(next);
-    if (next === 'play') {
-      playground.setPanelOpen(false);
-      playground.select(null);
-    }
-  };
   const edgeSwipe = usePanGesture({
     runOnJS: true,
     activeOffsetX: [-10000, 12],
@@ -45,12 +39,13 @@ export const PlaygroundScreen = ({ onExit }: { onExit?: () => void }) => {
       <RNView style={styles.fill}>
         <Toolbar
           mode={mode}
-          onModeChange={changeMode}
+          onModeChange={playground.setMode}
           panelOpen={panelOpen}
           onTogglePanel={() => playground.setPanelOpen(!panelOpen)}
           onTool={setTool}
           onExit={onExit}
         />
+        <LessonBanner />
         {/* Panel + scrim live inside the canvas area, so they start right under the toolbar. */}
         <RNView style={styles.fill}>
           <Canvas editing={editing} />

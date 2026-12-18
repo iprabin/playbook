@@ -115,7 +115,11 @@ const Shell = ({ onClose }: { onClose?: () => void }) => {
               />
             </View>
           </View>
-          {tab === 'guide' ? <Guide /> : <ComponentsTab />}
+          {tab === 'guide' ? (
+            <Guide onStartLesson={() => setTab('playground')} />
+          ) : (
+            <ComponentsTab />
+          )}
         </>
       )}
     </View>

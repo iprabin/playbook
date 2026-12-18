@@ -166,7 +166,7 @@ describe('Playbook guide tab', () => {
   it('shows the three guide sections', () => {
     render(<Playbook components={components} meta={meta} />);
     fireEvent.press(screen.getByRole('button', { name: 'Guide' }));
-    for (const title of ['Binding', 'Callbacks', 'Render methods'])
+    for (const title of ['Lessons', 'Binding', 'Callbacks', 'Render methods'])
       expect(screen.getByText(title)).toBeTruthy();
   });
 });

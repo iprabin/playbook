@@ -124,12 +124,14 @@ const NodeInstance = function PlaygroundNodeInstance({
       const result = evalTemplate(value, scope);
       props[name] = 'value' in result ? result.value : value;
     } else props[name] = value;
+    // Wrap after templates/expressions resolve: a node slot can't take a bare string or number.
+    const resolved = props[name];
     if (
       meta?.props.find((p) => p.name === name)?.node &&
-      typeof props[name] === 'string' &&
-      props[name]
+      (typeof resolved === 'number' ||
+        (typeof resolved === 'string' && resolved))
     )
-      props[name] = createElement(Text, null, props[name] as string);
+      props[name] = createElement(Text, null, String(resolved));
   }
 
   // A close callback also hides the component, else a Modal would trap the canvas.
