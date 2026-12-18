@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Playbook Example",
+    "slug": "playbook-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.iprabin.playbook.example"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.iprabin.playbook.example"
+    },
+    "plugins": ["expo-status-bar"]
+  }
+}

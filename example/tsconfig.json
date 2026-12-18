@@ -1,0 +1,7 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": { "react-native-playbook": ["../src/index.ts"] }
+  },
+  "include": ["src", "index.js"]
+}

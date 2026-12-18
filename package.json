@@ -1,0 +1,117 @@
+{
+  "name": "react-native-playbook",
+  "version": "0.1.0",
+  "description": "Plug-and-play component preview and visual playground for React Native and Expo",
+  "source": "./src/index.ts",
+  "main": "./lib/module/index.js",
+  "module": "./lib/module/index.js",
+  "types": "./lib/typescript/src/index.d.ts",
+  "type": "module",
+  "packageManager": "yarn@3.6.1",
+  "workspaces": [
+    "example"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/typescript/src/index.d.ts",
+      "react-native": "./src/index.ts",
+      "import": "./lib/module/index.js",
+      "default": "./lib/module/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "playbook": "./cli/playbook.mjs"
+  },
+  "files": [
+    "src",
+    "lib",
+    "cli",
+    "README.md",
+    "LICENSE",
+    "!src/**/__tests__",
+    "!src/**/*.test.*",
+    "!cli/__fixtures__",
+    "!cli/test.mjs"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "bob build",
+    "prepare": "bob build",
+    "example": "yarn workspace react-native-playbook-example",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "test": "jest && node cli/test.mjs",
+    "clean": "del-cli lib"
+  },
+  "peerDependencies": {
+    "react": ">=19.2.0",
+    "react-native": ">=0.88",
+    "react-native-gesture-handler": ">=3.3",
+    "react-native-reanimated": ">=4.7",
+    "react-native-safe-area-context": ">=5.0",
+    "typescript": ">=5.0"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@eslint/compat": "^1.2.7",
+    "@eslint/eslintrc": "^3.3.0",
+    "@eslint/js": "^9.22.0",
+    "@react-native/babel-preset": "0.88.2",
+    "@react-native/eslint-config": "^0.88.2",
+    "@react-native/jest-preset": "0.88.2",
+    "@testing-library/react-native": "13.3.3",
+    "@types/jest": "^29.5.14",
+    "@types/react": "^19.0.12",
+    "del-cli": "^5.1.0",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-prettier": "^5.2.3",
+    "jest": "^29.7.0",
+    "prettier": "^3.0.3",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-builder-bob": "^0.40.6",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-worklets": "0.13.3",
+    "react-test-renderer": "19.3.0",
+    "typescript": "^5.9.2"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "license": "MIT",
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "prettier": {
+    "quoteProps": "consistent",
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "useTabs": false
+  }
+}
