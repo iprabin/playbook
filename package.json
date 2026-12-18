@@ -90,6 +90,14 @@
     "access": "public"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iprabin/playbook.git"
+  },
+  "homepage": "https://github.com/iprabin/playbook#readme",
+  "bugs": {
+    "url": "https://github.com/iprabin/playbook/issues"
+  },
   "react-native-builder-bob": {
     "source": "src",
     "output": "lib",
