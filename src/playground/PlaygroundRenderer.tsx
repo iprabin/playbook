@@ -10,6 +10,7 @@ import {
 import { StyleSheet, Text, View as RNView } from 'react-native';
 import { PreviewErrorBoundary } from '../preview/PreviewErrorBoundary';
 import { runActions, type ActionContext } from './actions';
+import { closeUpdate } from '../jsonValue';
 import { evalPropExpr, evalTemplate, type Scope } from './evaluate';
 import { getMeta, getRegistry } from '../registry';
 import {
@@ -129,6 +130,19 @@ const NodeInstance = function PlaygroundNodeInstance({
       props[name]
     )
       props[name] = createElement(Text, null, props[name] as string);
+  }
+
+  // A close callback also hides the component, else a Modal would trap the canvas.
+  const propNames = new Set(meta?.props.map((prop) => prop.name));
+  for (const { name, control } of meta?.props ?? []) {
+    const close =
+      control === 'action' ? closeUpdate(name, propNames) : undefined;
+    if (!close) continue;
+    const original = props[name];
+    props[name] = (...args: unknown[]) => {
+      if (typeof original === 'function') original(...args);
+      playground.updateProps(node.id, { [close[0]]: close[1] });
+    };
   }
 
   let children: ReactNode[] | undefined;

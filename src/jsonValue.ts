@@ -108,6 +108,21 @@ export const summarizeArgs = (args: unknown[], max = 80) => {
   }
 };
 
+const VISIBILITY_PROPS = ['visible', 'open', 'isOpen', 'isVisible', 'show'];
+
+/** Callbacks a component fires to ask to be closed. */
+export const isCloseAction = (name: string) =>
+  name === 'onDismiss' || name === 'onClose' || name === 'onRequestClose';
+
+/** The boolean prop that closes the component when set to false, if it declares one. */
+export const closeUpdate = (
+  handler: string,
+  propNames: ReadonlySet<string>
+): [prop: string, value: false] | undefined => {
+  const prop = VISIBILITY_PROPS.find((name) => propNames.has(name));
+  return prop && isCloseAction(handler) ? [prop, false] : undefined;
+};
+
 /**
  * Which controlled prop a handler call should write back to, e.g.
  * `onValueChange(true)` -> `value = true`. Only props the component declares.
@@ -121,12 +136,7 @@ export const controlledUpdate = (
     const prop = candidates.find((name) => propNames.has(name));
     return prop ? ([prop, value] as [string, unknown]) : undefined;
   };
-  if (
-    handler === 'onDismiss' ||
-    handler === 'onClose' ||
-    handler === 'onRequestClose'
-  )
-    return pick(false, 'visible');
+  if (isCloseAction(handler)) return closeUpdate(handler, propNames);
   if (handler === 'onOpen') return pick(true, 'visible');
   if (!args.length || !isJsonSafe(args[0])) return undefined;
   if (handler === 'onChangeText') return pick(args[0], 'value', 'text');

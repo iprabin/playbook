@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 import { createElement } from 'react';
 import {
+  closeUpdate,
   controlledUpdate,
   isJsonSafe,
   parseJson,
@@ -9,6 +10,17 @@ import {
 } from '../jsonValue';
 
 describe('jsonValue', () => {
+  it('maps close callbacks to the visibility prop set to false', () => {
+    const names = (...n: string[]) => new Set(n);
+    for (const handler of ['onDismiss', 'onClose', 'onRequestClose'])
+      expect(closeUpdate(handler, names('title', 'isOpen'))).toEqual([
+        'isOpen',
+        false,
+      ]);
+    expect(closeUpdate('onDismiss', names('title'))).toBeUndefined();
+    expect(closeUpdate('onPress', names('visible'))).toBeUndefined();
+  });
+
   it('parses valid json, treats empty as unset and reports errors', () => {
     expect(parseJson('{"a":1}')).toEqual({ ok: true, value: { a: 1 } });
     expect(parseJson(' ')).toEqual({ ok: true, value: undefined });
