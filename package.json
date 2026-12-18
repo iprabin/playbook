@@ -38,6 +38,7 @@
   "scripts": {
     "build": "bob build",
     "prepare": "bob build",
+    "prepack": "bob build",
     "example": "yarn workspace react-native-playbook-example",
     "typecheck": "tsc --noEmit",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
