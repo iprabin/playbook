@@ -68,7 +68,6 @@ const runHandler = (actions: Action[], scope: ItemScope, args: unknown[]) =>
     actionContext({ ...scope, event: args.length === 1 ? args[0] : args })
   );
 
-// ponytail: raw touch bubbling; stopPropagation makes the deepest node win.
 const EditFrame = ({
   id,
   selected,

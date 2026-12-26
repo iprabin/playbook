@@ -34,7 +34,6 @@ const ValueField = ({
     <TextField
       label={label}
       value={valueToText(value)}
-      // ponytail: re-serialises valid JSON compactly, so typing spaces inside an object jumps the cursor.
       onChange={(text) => onChange(textToValue(text))}
     />
     <Hint>JSON or {'{{ expr }}'}</Hint>
